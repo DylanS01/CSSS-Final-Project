@@ -1,9 +1,8 @@
-DROP TABLE IF EXISTS animals;
+DROP TABLE IF EXISTS drawings;
 
-CREATE TABLE animals (
+CREATE TABLE drawings (
   id INTEGER PRIMARY KEY,
-  name TEXT NOT NULL,
-  species TEXT NOT NULL,
-  age INTEGER NOT NULL,
-  adopted INTEGER NOT NULL DEFAULT 0
+  artistName TEXT NOT NULL,
+  animalTopic TEXT NOT NULL,
+  drawingData TEXT NOT NULL,
 );

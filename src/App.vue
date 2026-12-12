@@ -1,20 +1,13 @@
 <script setup>
 import { ref, computed } from "vue";
 import AppHeader from "./components/AppHeader.vue";
-import AnimalCard from "./components/AnimalCard.vue";
-import NewAnimalForm from "./components/NewAnimalForm.vue";
+import drawingCanvas from "./components/drawingCanvas.vue";
+import newDrawing from "./components/newDrawing.vue";
 
-const animals = ref([]);
+const canvases = ref([]);
 const loading = ref(false);
 const error = ref("");
 const search = ref("");
-
-const adoptedCount = computed(() => {
-  const adoptedAnimals = animals.value.filter(function (animal) {
-    return animal.adopted;
-  });
-  return adoptedAnimals.length;
-});
 
 const filteredAnimals = computed(() => {
   return animals.value.filter((animal) =>
@@ -22,38 +15,23 @@ const filteredAnimals = computed(() => {
   );
 });
 
-async function loadAnimals() {
+async function loadCanvases() {
   loading.value = true;
   error.value = "";
   try {
-    const response = await fetch("/api/animals");
+    const response = await fetch("/api/drawingCanvases");
     if (!response.ok) {
       throw new Error("Request failed: " + response.status);
     }
     animals.value = await response.json();
   } catch (err) {
-    error.value = "Couldn't load animals. Please try again.";
+    error.value = "Couldn't load canvases. Please try again.";
     console.log(err);
   }
   loading.value = false;
 }
 
-loadAnimals();
-
-const shelterName = ref("");
-
-async function loadShelter() {
-  const response = await fetch("/api/shelter");
-  const shelter = await response.json();
-  shelterName.value = shelter.name;
-};
-
-loadShelter();
-
-function toggleAdopted(animal) {
-  animal.adopted = !animal.adopted;
-};
-</script>
+loadCanvases();
 
 <template>
   <AppHeader :shelter-name="shelterName" :total="animals.length" :adopted="adoptedCount" />
