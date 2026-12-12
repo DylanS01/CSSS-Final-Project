@@ -1,17 +1,15 @@
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 
-const db = new DatabaseSync("drawings.db");
+const db = new DatabaseSync("artworks.db");
 
 const schema = readFileSync("schema.sql", "utf8");
 db.exec(schema);
 
 const insert = db.prepare(
-  "INSERT INTO drawings (artistName, animalTopic, drawingData) VALUES (?, ?, ?)"
+  "INSERT INTO artworks (artistName, animalTopic, drawingData) VALUES (?, ?, ?)"
 );
 
-insert.run("Dylan",
-  "cat",
-  "");
+insert.run("Dylan", "cat", "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000");
 
-console.log("Seeded drawing database.");
+console.log("Seeded artworks database.");
